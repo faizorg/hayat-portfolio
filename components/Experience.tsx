@@ -16,7 +16,7 @@ const Experience = () => {
       icon: <FaBriefcase />,
       title: 'Senior Backend Developer',
       organization: 'Tech Enterprise',
-      period: '2023 - Present',
+      period: '2025 - Present',
       description:
         'Leading backend development for enterprise-scale applications, architecting microservices, and mentoring junior developers.',
       achievements: [
@@ -25,14 +25,14 @@ const Experience = () => {
         'Implemented CI/CD pipeline reducing deployment time by 60%',
         'Led migration from monolithic to microservices architecture',
       ],
-      gradient: 'from-blue-500 to-cyan-500',
+      gradient: 'from-purple-500 to-pink-500',
     },
     {
       type: 'work',
       icon: <FaBriefcase />,
       title: 'Backend Developer',
       organization: 'Software Solutions Inc.',
-      period: '2021 - 2023',
+      period: '2022 - 2025',
       description:
         'Developed scalable backend services using Spring Boot, integrated cloud services, and implemented DevOps best practices.',
       achievements: [
@@ -41,14 +41,14 @@ const Experience = () => {
         'Integrated AWS services (EC2, S3, RDS) for cloud deployment',
         'Reduced infrastructure costs by 30% through optimization',
       ],
-      gradient: 'from-purple-500 to-pink-500',
+      gradient: 'from-blue-500 to-cyan-500',
     },
     {
       type: 'education',
       icon: <FaGraduationCap />,
       title: 'Bachelor of Computer Application',
       organization: 'BCA - Computer Application',
-      period: '2017 - 2021',
+        period: '2019 - 2022',
       description:
         'Focused on software development, programming fundamentals, database management, and web technologies.',
       achievements: [
