@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion'
 import { FaHeart, FaGithub, FaLinkedin, FaEnvelope } from 'react-icons/fa'
-import Logo from './Logo'
+import Logo2 from './Logo2'
 
 const Footer = () => {
   const currentYear = new Date().getFullYear()
@@ -35,7 +35,7 @@ const Footer = () => {
             className="sm:col-span-2 md:col-span-1"
           >
             <div className="mb-4">
-              <Logo variant="full" size="md" />
+              <Logo2 variant="full" size="md" />
             </div>
             <p className="text-gray-400 text-sm sm:text-base">
               Backend Developer specializing in building scalable enterprise

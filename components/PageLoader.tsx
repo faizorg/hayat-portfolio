@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import Logo from './Logo'
+import Logo2 from './Logo2'
 
 const PageLoader = () => {
   const [isLoading, setIsLoading] = useState(true)
@@ -86,7 +86,7 @@ const PageLoader = () => {
                     ease: 'easeInOut',
                   }}
                 />
-                <Logo variant="full" size="lg" animated={true} />
+                <Logo2 variant="full" size="lg" animated={true} />
               </div>
             </motion.div>
 

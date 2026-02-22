@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { HiMenu, HiX } from 'react-icons/hi'
-import Logo from './Logo'
+import Logo2 from './Logo2'
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false)
@@ -52,47 +52,47 @@ const Navbar = () => {
 
   return (
     <>
-    <motion.nav
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.5 }}
-      className={`fixed top-0 left-0 right-0 z-[100] transition-all duration-300 ${
-        isScrolled ? 'glass py-4' : 'py-6'
-      }`}
-    >
-      <div className="container mx-auto px-4 sm:px-6 flex justify-between items-center">
-        <div className="relative z-[110]">
-          <Logo variant="icon" size="md" animated={true} />
-        </div>
+      <motion.nav
+        initial={{ y: -100 }}
+        animate={{ y: 0 }}
+        transition={{ duration: 0.5 }}
+        className={`fixed top-0 left-0 right-0 z-[100] transition-all duration-300 ${
+          isScrolled ? 'glass py-4' : 'py-6'
+        }`}
+      >
+        <div className="container mx-auto px-4 sm:px-6 flex justify-between items-center">
+          <div className="relative z-[110]">
+            <Logo2 variant="icon" size="md" animated={true} />
+          </div>
 
-        {/* Desktop Menu */}
-        <div className="hidden md:flex space-x-8">
-          {navItems.map((item, index) => (
-            <motion.a
-              key={item.name}
-              href={item.href}
-              className="text-gray-300 hover:text-primary transition-colors duration-300"
-              initial={{ opacity: 0, y: -20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              {item.name}
-            </motion.a>
-          ))}
-        </div>
+          {/* Desktop Menu */}
+          <div className="hidden md:flex space-x-8">
+            {navItems.map((item, index) => (
+              <motion.a
+                key={item.name}
+                href={item.href}
+                className="text-gray-300 hover:text-primary transition-colors duration-300"
+                initial={{ opacity: 0, y: -20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+                whileHover={{ scale: 1.1 }}
+                whileTap={{ scale: 0.95 }}
+              >
+                {item.name}
+              </motion.a>
+            ))}
+          </div>
 
-        {/* Mobile Menu Button */}
-        <button
-          className="md:hidden text-2xl z-[110] relative p-2"
-          onClick={toggleMobileMenu}
-          aria-label="Toggle menu"
-        >
-          {isMobileMenuOpen ? <HiX /> : <HiMenu />}
-        </button>
-      </div>
-    </motion.nav>
+          {/* Mobile Menu Button */}
+          <button
+            className="md:hidden text-2xl z-[110] relative p-2"
+            onClick={toggleMobileMenu}
+            aria-label="Toggle menu"
+          >
+            {isMobileMenuOpen ? <HiX /> : <HiMenu />}
+          </button>
+        </div>
+      </motion.nav>
 
       {/* Mobile Menu Overlay & Sidebar */}
       <AnimatePresence mode="wait">
