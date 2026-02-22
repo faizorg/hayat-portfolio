@@ -1,16 +1,29 @@
 'use client'
 
+import dynamic from 'next/dynamic'
 import Hero from '@/components/Hero'
-import About from '@/components/About'
-import Skills from '@/components/Skills'
-import Projects from '@/components/Projects'
-import Experience from '@/components/Experience'
-import Contact from '@/components/Contact'
 import Navbar from '@/components/Navbar'
-import Footer from '@/components/Footer'
 import ParticleBackground from '@/components/ParticleBackground'
 import PageLoader from '@/components/PageLoader'
 import SmoothScroll from '@/components/SmoothScroll'
+
+// Lazy load below-fold components for better initial load performance
+const About = dynamic(() => import('@/components/About'), {
+  loading: () => <div className="min-h-screen" />,
+})
+const Skills = dynamic(() => import('@/components/Skills'), {
+  loading: () => <div className="min-h-screen" />,
+})
+const Projects = dynamic(() => import('@/components/Projects'), {
+  loading: () => <div className="min-h-screen" />,
+})
+const Experience = dynamic(() => import('@/components/Experience'), {
+  loading: () => <div className="min-h-screen" />,
+})
+const Contact = dynamic(() => import('@/components/Contact'), {
+  loading: () => <div className="min-h-screen" />,
+})
+const Footer = dynamic(() => import('@/components/Footer'))
 
 export default function Home() {
   return (

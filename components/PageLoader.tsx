@@ -1,27 +1,36 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import Logo2 from './Logo2'
 
 const PageLoader = () => {
   const [isLoading, setIsLoading] = useState(true)
   const [progress, setProgress] = useState(0)
+  const [isMobile, setIsMobile] = useState(false)
+  const prefersReducedMotion = useReducedMotion()
 
   useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 768)
+    checkMobile()
+
+    // Faster loading on mobile for better UX
+    const incrementValue = isMobile ? 20 : 10
+    const intervalTime = isMobile ? 80 : 100
+    
     const interval = setInterval(() => {
       setProgress((prev) => {
         if (prev >= 100) {
           clearInterval(interval)
-          setTimeout(() => setIsLoading(false), 500)
+          setTimeout(() => setIsLoading(false), prefersReducedMotion ? 100 : 500)
           return 100
         }
-        return prev + 10
+        return prev + incrementValue
       })
-    }, 100)
+    }, intervalTime)
 
     return () => clearInterval(interval)
-  }, [])
+  }, [isMobile, prefersReducedMotion])
 
   return (
     <AnimatePresence>
@@ -29,37 +38,45 @@ const PageLoader = () => {
         <motion.div
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: prefersReducedMotion ? 0.1 : 0.8 }}
           className="fixed inset-0 z-[10000] flex items-center justify-center bg-darker"
         >
-          {/* Animated Background Gradient Orbs */}
-          <motion.div
-            className="absolute w-96 h-96 bg-primary/5 rounded-full blur-3xl"
-            animate={{
-              scale: [1, 1.2, 1],
-              x: [0, 50, 0],
-              y: [0, -30, 0],
-            }}
-            transition={{
-              duration: 8,
-              repeat: Infinity,
-              ease: 'easeInOut',
-            }}
-          />
-          <motion.div
-            className="absolute w-96 h-96 bg-secondary/5 rounded-full blur-3xl"
-            animate={{
-              scale: [1.2, 1, 1.2],
-              x: [0, -50, 0],
-              y: [0, 30, 0],
-            }}
-            transition={{
-              duration: 8,
-              repeat: Infinity,
-              ease: 'easeInOut',
-              delay: 1,
-            }}
-          />
+          {/* Animated Background Gradient Orbs - Simplified on mobile */}
+          {!prefersReducedMotion && (
+            <>
+              <motion.div
+                className="absolute w-96 h-96 bg-primary/5 rounded-full blur-3xl"
+                animate={!isMobile ? {
+                  scale: [1, 1.2, 1],
+                  x: [0, 50, 0],
+                  y: [0, -30, 0],
+                } : {
+                  opacity: [0.3, 0.6, 0.3],
+                }}
+                transition={{
+                  duration: isMobile ? 4 : 8,
+                  repeat: Infinity,
+                  ease: 'easeInOut',
+                }}
+              />
+              <motion.div
+                className="absolute w-96 h-96 bg-secondary/5 rounded-full blur-3xl"
+                animate={!isMobile ? {
+                  scale: [1.2, 1, 1.2],
+                  x: [0, -50, 0],
+                  y: [0, 30, 0],
+                } : {
+                  opacity: [0.3, 0.6, 0.3],
+                }}
+                transition={{
+                  duration: isMobile ? 5 : 8,
+                  repeat: Infinity,
+                  ease: 'easeInOut',
+                  delay: isMobile ? 0.5 : 1,
+                }}
+              />
+            </>
+          )}
 
           <div className="relative z-10 text-center">
             {/* Logo with elegant entrance */}

@@ -65,6 +65,30 @@ body {
   transform: translateY(-2px);
 }
 
+/* Mobile Optimization - Reduce blur for better performance */
+@media (max-width: 768px) {
+  .glass {
+    backdrop-filter: blur(8px) saturate(150%);
+    -webkit-backdrop-filter: blur(8px) saturate(150%);
+    box-shadow: 0 4px 16px 0 rgba(31, 38, 135, 0.3);
+  }
+  
+  .glass:hover {
+    transform: none; /* Disable transform on mobile */
+  }
+}
+
+/* Respect user's motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .glass {
+    transition: none;
+  }
+  
+  .glass:hover {
+    transform: none;
+  }
+}
+
 /* Premium Glow Effect */
 .glow {
   box-shadow: 0 0 30px rgba(14, 165, 233, 0.6),
@@ -77,6 +101,19 @@ body {
   box-shadow: 0 0 40px rgba(14, 165, 233, 0.8),
               0 0 80px rgba(139, 92, 246, 0.6),
               0 0 120px rgba(14, 165, 233, 0.3);
+}
+
+/* Mobile Optimization - Reduce glow layers */
+@media (max-width: 768px) {
+  .glow {
+    box-shadow: 0 0 20px rgba(14, 165, 233, 0.5),
+                0 0 40px rgba(139, 92, 246, 0.3);
+  }
+  
+  .glow:hover {
+    box-shadow: 0 0 25px rgba(14, 165, 233, 0.6),
+                0 0 50px rgba(139, 92, 246, 0.4);
+  }
 }
 
 /* Animated Background */
@@ -235,4 +272,96 @@ body {
     0 0 20px rgba(14, 165, 233, 0.6),
     0 0 30px rgba(14, 165, 233, 0.4),
     0 0 40px rgba(139, 92, 246, 0.4);
+}
+
+/* ==================== MOBILE OPTIMIZATIONS ==================== */
+
+/* Touch Performance */
+button, a, [role="button"] {
+  touch-action: manipulation; /* Removes 300ms tap delay */
+  -webkit-tap-highlight-color: transparent; /* Removes tap highlight on iOS */
+}
+
+/* Disable heavy animations on mobile */
+@media (max-width: 768px) {
+  /* Disable grid animation on mobile */
+  .grid-bg {
+    animation: none;
+    background-size: 40px 40px;
+    opacity: 0.5;
+  }
+  
+  /* Simplify gradient animation */
+  .gradient-text {
+    animation-duration: 6s; /* Slower animation */
+  }
+  
+  /* Disable background animation on mobile */
+  .animated-bg {
+    animation: none;
+    background: #0f172a;
+  }
+  
+  /* Simplify floating animation */
+  .float {
+    animation-duration: 8s; /* Slower animation */
+  }
+  
+  /* Hide scrollbar on mobile for cleaner look */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  
+  .gradient-text {
+    animation: none;
+  }
+  
+  .animated-bg {
+    animation: none;
+  }
+  
+  .grid-bg {
+    animation: none;
+  }
+  
+  .float {
+    animation: none;
+  }
+  
+  .shimmer {
+    animation: none;
+  }
+}
+
+/* Performance Hints */
+.glass,
+.glow,
+.premium-button,
+.card-3d {
+  will-change: transform;
+}
+
+/* Optimize for mobile Safari */
+@supports (-webkit-touch-callout: none) {
+  /* iOS-specific optimizations */
+  body {
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  /* Fix for iOS viewport height */
+  .min-h-screen {
+    min-height: -webkit-fill-available;
+  }
 }

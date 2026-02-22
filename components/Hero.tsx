@@ -1,32 +1,41 @@
 'use client'
 
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import { TypeAnimation } from 'react-type-animation'
 import { FaGithub, FaLinkedin, FaEnvelope, FaDownload } from 'react-icons/fa'
 import Image from 'next/image'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 
 const Hero = () => {
   const [imageError, setImageError] = useState(false)
+  const [isMobile, setIsMobile] = useState(false)
+  const prefersReducedMotion = useReducedMotion()
+
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 768)
+    checkMobile()
+    window.addEventListener('resize', checkMobile, { passive: true })
+    return () => window.removeEventListener('resize', checkMobile)
+  }, [])
 
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.2,
-        delayChildren: 0.3,
+        staggerChildren: prefersReducedMotion ? 0 : (isMobile ? 0.1 : 0.2),
+        delayChildren: prefersReducedMotion ? 0 : 0.3,
       },
     },
   }
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
+    hidden: { opacity: 0, y: prefersReducedMotion ? 0 : 20 },
     visible: {
       opacity: 1,
       y: 0,
       transition: {
-        duration: 0.8,
+        duration: prefersReducedMotion ? 0.01 : (isMobile ? 0.5 : 0.8),
         ease: 'easeOut',
       },
     },
@@ -38,46 +47,57 @@ const Hero = () => {
       className="relative min-h-screen flex items-center justify-center overflow-hidden pt-24 sm:pt-28 md:pt-20"
     >
       {/* Animated Background Elements */}
-      <div className="absolute inset-0 overflow-hidden">
-        <motion.div
-          className="absolute top-20 left-5 md:left-10 w-48 h-48 md:w-72 md:h-72 bg-primary rounded-full mix-blend-multiply filter blur-xl opacity-20"
-          animate={{
-            scale: [1, 1.2, 1],
-            x: [0, 50, 0],
-            y: [0, 30, 0],
-          }}
-          transition={{
-            duration: 8,
-            repeat: Infinity,
-            ease: 'easeInOut',
-          }}
-        />
-        <motion.div
-          className="absolute top-40 right-5 md:right-10 w-48 h-48 md:w-72 md:h-72 bg-secondary rounded-full mix-blend-multiply filter blur-xl opacity-20"
-          animate={{
-            scale: [1, 1.3, 1],
-            x: [0, -50, 0],
-            y: [0, 50, 0],
-          }}
-          transition={{
-            duration: 10,
-            repeat: Infinity,
-            ease: 'easeInOut',
-          }}
-        />
-        <motion.div
-          className="absolute -bottom-20 left-1/2 w-48 h-48 md:w-72 md:h-72 bg-primary rounded-full mix-blend-multiply filter blur-xl opacity-20"
-          animate={{
-            scale: [1, 1.4, 1],
-            rotate: [0, 180, 360],
-          }}
-          transition={{
-            duration: 12,
-            repeat: Infinity,
-            ease: 'linear',
-          }}
-        />
-      </div>
+      {!prefersReducedMotion && (
+        <div className="absolute inset-0 overflow-hidden">
+          <motion.div
+            className="absolute top-20 left-5 md:left-10 w-48 h-48 md:w-72 md:h-72 bg-primary rounded-full mix-blend-multiply filter blur-xl opacity-20"
+            style={{ willChange: 'transform' }}
+            animate={!isMobile ? {
+              scale: [1, 1.2, 1],
+              x: [0, 50, 0],
+              y: [0, 30, 0],
+            } : {
+              opacity: [0.15, 0.25, 0.15],
+            }}
+            transition={{
+              duration: isMobile ? 6 : 8,
+              repeat: Infinity,
+              ease: 'easeInOut',
+            }}
+          />
+          <motion.div
+            className="absolute top-40 right-5 md:right-10 w-48 h-48 md:w-72 md:h-72 bg-secondary rounded-full mix-blend-multiply filter blur-xl opacity-20"
+            style={{ willChange: 'transform' }}
+            animate={!isMobile ? {
+              scale: [1, 1.3, 1],
+              x: [0, -50, 0],
+              y: [0, 50, 0],
+            } : {
+              opacity: [0.15, 0.25, 0.15],
+            }}
+            transition={{
+              duration: isMobile ? 7 : 10,
+              repeat: Infinity,
+              ease: 'easeInOut',
+            }}
+          />
+          <motion.div
+            className="absolute -bottom-20 left-1/2 w-48 h-48 md:w-72 md:h-72 bg-primary rounded-full mix-blend-multiply filter blur-xl opacity-20"
+            style={{ willChange: 'transform' }}
+            animate={!isMobile ? {
+              scale: [1, 1.4, 1],
+              rotate: [0, 180, 360],
+            } : {
+              opacity: [0.15, 0.25, 0.15],
+            }}
+            transition={{
+              duration: isMobile ? 8 : 12,
+              repeat: Infinity,
+              ease: isMobile ? 'easeInOut' : 'linear',
+            }}
+          />
+        </div>
+      )}
 
       {/* Main Content */}
       <div className="container mx-auto px-6 relative z-10">
@@ -94,7 +114,8 @@ const Hero = () => {
           >
             <motion.div
               className="relative w-40 h-40 sm:w-48 sm:h-48 md:w-64 md:h-64 rounded-full group"
-              whileHover={{ scale: 1.05 }}
+              whileHover={!isMobile && !prefersReducedMotion ? { scale: 1.05 } : {}}
+              whileTap={isMobile ? { scale: 0.98 } : {}}
               transition={{ type: 'spring', stiffness: 300 }}
             >
               {/* Static Gradient Border */}
@@ -108,7 +129,7 @@ const Hero = () => {
                         fill
                         className="object-cover"
                         priority
-                        unoptimized
+                        sizes="(max-width: 640px) 160px, (max-width: 768px) 192px, 256px"
                         onError={() => setImageError(true)}
                       />
                       {/* Overlay on hover */}
