@@ -81,124 +81,158 @@ const Contact = () => {
   }
 
   return (
-    <section id="contact" className="py-16 md:py-20 relative">
-      <div className="container mx-auto px-4 sm:px-6">
+    <section id="contact" className="py-24 md:py-32 relative overflow-hidden">
+      {/* Premium Background */}
+      <div className="absolute inset-0 cta-section" />
+      <div className="absolute inset-0">
+        <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-3xl" />
+        <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-secondary/10 rounded-full blur-3xl" />
+      </div>
+      
+      <div className="container mx-auto px-4 sm:px-6 relative z-10">
         <motion.div
           ref={ref}
           variants={containerVariants}
           initial="hidden"
           animate={inView ? 'visible' : 'hidden'}
         >
-          {/* Section Title */}
-          <motion.div variants={itemVariants} className="text-center mb-12 md:mb-16">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
-              Get In <span className="gradient-text">Touch</span>
+          {/* Premium Section Header */}
+          <motion.div variants={itemVariants} className="section-header">
+            <motion.div
+              initial={{ scale: 0, rotate: -180 }}
+              animate={inView ? { scale: 1, rotate: 0 } : { scale: 0, rotate: -180 }}
+              transition={{ duration: 0.7, type: 'spring', stiffness: 200 }}
+              className="inline-block mb-6"
+            >
+              <div className="text-6xl sm:text-7xl animate-float">📬</div>
+            </motion.div>
+            
+            <h2 className="text-5xl sm:text-6xl md:text-7xl font-bold mb-6">
+              Get In <span className="gradient-text-premium neon-glow">Touch</span>
             </h2>
-            <div className="w-20 h-1 bg-gradient-to-r from-primary to-secondary mx-auto rounded-full mb-4" />
-            <p className="text-base sm:text-lg md:text-xl text-gray-400 max-w-2xl mx-auto px-4">
+            
+            <motion.div
+              className="accent-line"
+              initial={{ width: 0 }}
+              animate={inView ? { width: 120 } : { width: 0 }}
+              transition={{ duration: 1, delay: 0.5 }}
+            />
+            
+            <p className="subtitle mt-6">
               Let's discuss how I can contribute to your team
             </p>
           </motion.div>
 
-          <div className="grid md:grid-cols-2 gap-8 md:gap-12">
-            {/* Contact Information */}
-            <motion.div variants={itemVariants} className="space-y-6 md:space-y-8">
-              <div>
-                <h3 className="text-2xl sm:text-3xl font-bold mb-4 sm:mb-6 gradient-text">
+          <div className="grid md:grid-cols-2 gap-10 md:gap-16 max-w-6xl mx-auto">
+            {/* Premium Contact Information */}
+            <motion.div variants={itemVariants} className="space-y-8">
+              <div className="glass-ultra p-8 rounded-3xl border border-white/10">
+                <h3 className="text-3xl sm:text-4xl font-bold mb-5 gradient-text-premium">
                   Let's Connect
                 </h3>
-                <p className="text-gray-300 text-base sm:text-lg mb-6 sm:mb-8">
-                  I'm currently looking for new opportunities as a Backend
-                  Developer. Whether you have a question or just want to say
-                  hi, feel free to reach out!
+                <p className="text-gray-300 text-lg leading-relaxed mb-8">
+                  I'm currently <span className="text-shine font-bold">looking for new opportunities</span> as a{' '}
+                  <span className="gradient-text-premium font-semibold">Backend Developer</span>. 
+                  Whether you have a question or just want to say hi, feel free to reach out!
                 </p>
+                
+                <div className="flex items-center gap-3 mb-6">
+                  <div className="status-dot online"></div>
+                  <span className="text-green-400 font-semibold">Available for opportunities</span>
+                </div>
               </div>
 
-              {/* Contact Cards */}
-              <div className="space-y-3 sm:space-y-4">
+              {/* Premium Contact Cards */}
+              <div className="space-y-4">
                 {contactInfo.map((info, index) => (
                   <motion.div
                     key={info.title}
                     variants={itemVariants}
-                    className="glass p-4 sm:p-6 rounded-2xl hover:glow transition-all duration-300"
-                    whileHover={{ scale: 1.02, x: 10 }}
+                    className="feature-card glass-ultra p-6 rounded-2xl hover:glow transition-all duration-500 group border border-white/10"
+                    whileHover={{ scale: 1.03, x: 10 }}
                   >
                     {info.link ? (
                       <a
                         href={info.link}
                         target={info.link.startsWith('http') ? '_blank' : undefined}
                         rel={info.link.startsWith('http') ? 'noopener noreferrer' : undefined}
-                        className="flex items-center gap-3 sm:gap-4"
+                        className="flex items-center gap-5"
                       >
                         <motion.div
-                          className={`text-3xl sm:text-4xl bg-gradient-to-r ${info.gradient} bg-clip-text text-transparent flex-shrink-0`}
+                          className={`text-4xl bg-gradient-to-r ${info.gradient} bg-clip-text text-transparent`}
                           animate={{
                             rotate: [0, 10, -10, 0],
+                            scale: [1, 1.1, 1],
                           }}
                           transition={{
-                            duration: 2,
+                            duration: 3,
                             repeat: Infinity,
                             ease: 'easeInOut',
-                            delay: index * 0.2,
+                            delay: index * 0.3,
                           }}
+                          whileHover={{ scale: 1.3, rotate: 360 }}
                         >
                           {info.icon}
                         </motion.div>
-                        <div className="min-w-0">
-                          <h4 className="text-gray-400 text-xs sm:text-sm">{info.title}</h4>
-                          <p className={`text-base sm:text-lg font-semibold bg-gradient-to-r ${info.gradient} bg-clip-text text-transparent truncate`}>
+                        <div className="flex-1 min-w-0">
+                          <h4 className="text-gray-400 text-sm mb-1 uppercase tracking-wider">{info.title}</h4>
+                          <p className={`text-xl font-bold bg-gradient-to-r ${info.gradient} bg-clip-text text-transparent truncate group-hover:scale-105 transition-transform`}>
                             {info.value}
                           </p>
                         </div>
                       </a>
                     ) : (
-                      <div className="flex items-center gap-3 sm:gap-4">
+                      <div className="flex items-center gap-5">
                         <motion.div
-                          className={`text-3xl sm:text-4xl bg-gradient-to-r ${info.gradient} bg-clip-text text-transparent flex-shrink-0`}
+                          className={`text-4xl bg-gradient-to-r ${info.gradient} bg-clip-text text-transparent`}
                           animate={{
                             rotate: [0, 10, -10, 0],
+                            scale: [1, 1.1, 1],
                           }}
                           transition={{
-                            duration: 2,
+                            duration: 3,
                             repeat: Infinity,
                             ease: 'easeInOut',
-                            delay: index * 0.2,
+                            delay: index * 0.3,
                           }}
                         >
                           {info.icon}
                         </motion.div>
-                        <div className="min-w-0">
-                          <h4 className="text-gray-400 text-xs sm:text-sm">{info.title}</h4>
-                          <p className={`text-base sm:text-lg font-semibold bg-gradient-to-r ${info.gradient} bg-clip-text text-transparent`}>
+                        <div className="flex-1">
+                          <h4 className="text-gray-400 text-sm mb-1 uppercase tracking-wider">{info.title}</h4>
+                          <p className={`text-xl font-bold bg-gradient-to-r ${info.gradient} bg-clip-text text-transparent`}>
                             {info.value}
                           </p>
                         </div>
                       </div>
                     )}
+                    
+                    {/* Shimmer Effect */}
+                    <div className="absolute inset-0 shimmer opacity-0 group-hover:opacity-100 pointer-events-none rounded-2xl" />
                   </motion.div>
                 ))}
               </div>
 
-              {/* Social Links */}
-              <motion.div variants={itemVariants}>
-                <h4 className="text-lg sm:text-xl font-semibold mb-3 sm:mb-4 text-gray-300">
+              {/* Premium Social Links Section */}
+              <motion.div variants={itemVariants} className="glass-card p-6 rounded-3xl border border-white/10">
+                <h4 className="text-xl font-bold mb-5 gradient-text">
                   Follow Me
                 </h4>
-                <div className="flex gap-3 sm:gap-4">
+                <div className="flex gap-4">
                   {[
-                    { icon: <FaGithub />, link: 'https://github.com/hayattarique' },
-                    { icon: <FaLinkedin />, link: 'https://linkedin.com/in/tarique-hayat' },
-                    { icon: <FaTwitter />, link: 'https://twitter.com/hayattarique' },
+                    { icon: <FaGithub />, link: 'https://github.com/hayattarique', label: 'GitHub', color: 'hover:text-white' },
+                    { icon: <FaLinkedin />, link: 'https://linkedin.com/in/tarique-hayat', label: 'LinkedIn', color: 'hover:text-blue-500' },
+                    { icon: <FaTwitter />, link: 'https://twitter.com/hayattarique', label: 'Twitter', color: 'hover:text-blue-400' },
                   ].map((social, index) => (
                     <motion.a
                       key={index}
                       href={social.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-12 h-12 sm:w-14 sm:h-14 glass rounded-full flex items-center justify-center text-xl sm:text-2xl hover:glow transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 focus:ring-offset-dark"
-                      whileHover={{ scale: 1.2, rotate: 360 }}
+                      className={`social-link w-14 h-14 text-2xl text-gray-400 ${social.color}`}
+                      whileHover={{ scale: 1.15, rotate: 360 }}
                       whileTap={{ scale: 0.9 }}
-                      aria-label={`Social link ${index + 1}`}
+                      aria-label={social.label}
                     >
                       {social.icon}
                     </motion.a>
@@ -207,13 +241,12 @@ const Contact = () => {
               </motion.div>
             </motion.div>
 
-            {/* Contact Form */}
+            {/* Premium Contact Form */}
             <motion.div variants={itemVariants}>
-              <form onSubmit={handleSubmit} className="glass p-6 sm:p-8 rounded-2xl space-y-4 sm:space-y-6">
-                <div>
-                  <label htmlFor="name" className="block text-gray-300 mb-2 text-sm sm:text-base">
-                    Your Name
-                  </label>
+              <form onSubmit={handleSubmit} className="glass-ultra p-8 sm:p-10 rounded-3xl space-y-6 border border-white/10">
+                <h3 className="text-2xl font-bold gradient-text-premium mb-6">Send a Message</h3>
+                
+                <div className="floating-label">
                   <input
                     type="text"
                     id="name"
@@ -221,15 +254,13 @@ const Contact = () => {
                     value={formData.name}
                     onChange={handleChange}
                     required
-                    className="w-full px-3 sm:px-4 py-2.5 sm:py-3 bg-dark border border-gray-700 rounded-lg focus:border-primary focus:ring-2 focus:ring-primary/50 focus:outline-none transition-all text-sm sm:text-base"
-                    placeholder="John Doe"
+                    placeholder=" "
+                    className="peer"
                   />
+                  <label htmlFor="name">Your Name</label>
                 </div>
 
-                <div>
-                  <label htmlFor="email" className="block text-gray-300 mb-2 text-sm sm:text-base">
-                    Your Email
-                  </label>
+                <div className="floating-label">
                   <input
                     type="email"
                     id="email"
@@ -237,15 +268,13 @@ const Contact = () => {
                     value={formData.email}
                     onChange={handleChange}
                     required
-                    className="w-full px-3 sm:px-4 py-2.5 sm:py-3 bg-dark border border-gray-700 rounded-lg focus:border-primary focus:ring-2 focus:ring-primary/50 focus:outline-none transition-all text-sm sm:text-base"
-                    placeholder="john@example.com"
+                    placeholder=" "
+                    className="peer"
                   />
+                  <label htmlFor="email">Your Email</label>
                 </div>
 
-                <div>
-                  <label htmlFor="subject" className="block text-gray-300 mb-2 text-sm sm:text-base">
-                    Subject
-                  </label>
+                <div className="floating-label">
                   <input
                     type="text"
                     id="subject"
@@ -253,44 +282,51 @@ const Contact = () => {
                     value={formData.subject}
                     onChange={handleChange}
                     required
-                    className="w-full px-3 sm:px-4 py-2.5 sm:py-3 bg-dark border border-gray-700 rounded-lg focus:border-primary focus:ring-2 focus:ring-primary/50 focus:outline-none transition-all text-sm sm:text-base"
-                    placeholder="Job Opportunity"
+                    placeholder=" "
+                    className="peer"
                   />
+                  <label htmlFor="subject">Subject</label>
                 </div>
 
-                <div>
-                  <label htmlFor="message" className="block text-gray-300 mb-2 text-sm sm:text-base">
-                    Message
-                  </label>
+                <div className="floating-label">
                   <textarea
                     id="message"
                     name="message"
                     value={formData.message}
                     onChange={handleChange}
                     required
-                    rows={5}
-                    className="w-full px-3 sm:px-4 py-2.5 sm:py-3 bg-dark border border-gray-700 rounded-lg focus:border-primary focus:ring-2 focus:ring-primary/50 focus:outline-none transition-all resize-none text-sm sm:text-base"
-                    placeholder="Tell me about the opportunity..."
+                    rows={6}
+                    placeholder=" "
+                    className="peer"
                   />
+                  <label htmlFor="message">Your Message</label>
                 </div>
 
                 {formStatus && (
                   <motion.div
                     initial={{ opacity: 0, y: -10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="p-3 sm:p-4 bg-green-500/20 border border-green-500 rounded-lg text-green-400 text-center text-sm sm:text-base"
+                    className="p-4 glass-card border border-green-500/30 rounded-2xl text-green-400 text-center font-semibold"
                   >
-                    {formStatus}
+                    ✓ {formStatus}
                   </motion.div>
                 )}
 
                 <motion.button
                   type="submit"
-                  className="w-full py-3 sm:py-4 bg-gradient-to-r from-primary to-secondary rounded-lg font-semibold text-sm sm:text-base hover:shadow-2xl hover:shadow-primary/50 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 focus:ring-offset-dark"
-                  whileHover={{ scale: 1.02 }}
+                  className="btn-premium w-full py-5 text-lg font-bold shadow-premium-lg"
+                  whileHover={{ scale: 1.02, y: -2 }}
                   whileTap={{ scale: 0.98 }}
                 >
-                  Send Message
+                  <span className="flex items-center justify-center gap-3">
+                    Send Message
+                    <motion.span
+                      animate={{ x: [0, 5, 0] }}
+                      transition={{ duration: 1.5, repeat: Infinity }}
+                    >
+                      ✉️
+                    </motion.span>
+                  </span>
                 </motion.button>
               </form>
             </motion.div>

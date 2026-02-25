@@ -99,108 +99,169 @@ const Experience = () => {
   }
 
   return (
-    <section id="experience" className="py-16 md:py-20 relative">
-      <div className="container mx-auto px-4 sm:px-6">
+    <section id="experience" className="py-24 md:py-32 relative overflow-hidden">
+      {/* Premium Background */}
+      <div className="absolute inset-0 particle-bg opacity-20" />
+      <div className="absolute inset-0">
+        <div className="absolute top-1/4 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
+        <div className="absolute bottom-1/4 left-0 w-96 h-96 bg-secondary/5 rounded-full blur-3xl" />
+      </div>
+      
+      <div className="container mx-auto px-4 sm:px-6 relative z-10">
         <motion.div
           ref={ref}
           variants={containerVariants}
           initial="hidden"
           animate={inView ? 'visible' : 'hidden'}
         >
-          {/* Section Title */}
-          <motion.div variants={itemVariants} className="text-center mb-12 md:mb-16">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
-              Experience & <span className="gradient-text">Education</span>
+          {/* Premium Section Header */}
+          <motion.div variants={itemVariants} className="section-header">
+            <motion.div
+              initial={{ scale: 0, rotate: 180 }}
+              animate={inView ? { scale: 1, rotate: 0 } : { scale: 0, rotate: 180 }}
+              transition={{ duration: 0.7, type: 'spring', stiffness: 200 }}
+              className="inline-block mb-6"
+            >
+              <div className="text-6xl sm:text-7xl animate-float">💼</div>
+            </motion.div>
+            
+            <h2 className="text-5xl sm:text-6xl md:text-7xl font-bold mb-6">
+              Experience & <span className="gradient-text-premium neon-glow">Education</span>
             </h2>
-            <div className="w-20 h-1 bg-gradient-to-r from-primary to-secondary mx-auto rounded-full mb-4" />
-            <p className="text-base sm:text-lg md:text-xl text-gray-400 max-w-2xl mx-auto px-4">
+            
+            <motion.div
+              className="accent-line"
+              initial={{ width: 0 }}
+              animate={inView ? { width: 120 } : { width: 0 }}
+              transition={{ duration: 1, delay: 0.5 }}
+            />
+            
+            <p className="subtitle mt-6">
               My professional journey and continuous learning path
             </p>
           </motion.div>
 
-          {/* Timeline */}
-          <div className="relative">
-            {/* Vertical Line */}
-            <div className="hidden md:block absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-gradient-to-b from-primary via-secondary to-primary" />
+          {/* Premium Timeline */}
+          <div className="relative max-w-6xl mx-auto">
+            {/* Premium Vertical Line with Gradient */}
+            <motion.div
+              className="hidden md:block absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-gradient-to-b from-primary via-secondary to-primary rounded-full"
+              initial={{ scaleY: 0 }}
+              animate={inView ? { scaleY: 1 } : { scaleY: 0 }}
+              transition={{ duration: 1.5, delay: 0.5 }}
+              style={{ transformOrigin: 'top' }}
+            />
 
-            {/* Timeline Items */}
-            <div className="space-y-8 md:space-y-12">
+            {/* Timeline Items - Premium Design */}
+            <div className="space-y-12 md:space-y-20">
               {timeline.map((item, index) => (
                 <motion.div
                   key={index}
                   variants={itemVariants}
-                  className={`flex flex-col md:flex-row items-center gap-6 md:gap-8 ${
-                    index % 2 === 0 ? 'md:flex-row-reverse' : ''
+                  className={`timeline-item group flex flex-col md:flex-row items-center gap-8 ${
+                    index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'
                   }`}
                 >
-                  {/* Content */}
-                  <div className="flex-1 w-full">
+                  {/* Content Card - Premium */}
+                  <div className={`flex-1 w-full ${index % 2 === 0 ? 'md:pr-12' : 'md:pl-12'}`}>
                     <motion.div
-                      className="glass p-5 sm:p-6 rounded-2xl hover:glow transition-all duration-300"
-                      whileHover={{ scale: 1.02, y: -5 }}
+                      className="glass-ultra p-7 sm:p-8 md:p-10 rounded-3xl hover:glow transition-all duration-500 border border-white/10 card-3d-premium"
+                      whileHover={{ scale: 1.03, y: -8 }}
+                      transition={{ type: 'spring', stiffness: 300 }}
                     >
-                      {/* Header */}
-                      <div className="flex items-center gap-3 sm:gap-4 mb-3 sm:mb-4">
-                        <motion.div
-                          className={`text-2xl sm:text-3xl bg-gradient-to-r ${item.gradient} bg-clip-text text-transparent`}
-                          animate={{
-                            rotate: [0, 10, -10, 0],
-                          }}
-                          transition={{
-                            duration: 3,
-                            repeat: Infinity,
-                            ease: 'easeInOut',
-                          }}
-                        >
-                          {item.icon}
-                        </motion.div>
-                        <div>
-                          <h3 className={`text-lg sm:text-xl md:text-2xl font-bold bg-gradient-to-r ${item.gradient} bg-clip-text text-transparent`}>
-                            {item.title}
-                          </h3>
-                          <p className="text-gray-400 text-sm sm:text-base">{item.organization}</p>
-                        </div>
-                      </div>
-
-                      {/* Period */}
-                      <div className="inline-block px-3 sm:px-4 py-1.5 sm:py-2 bg-dark rounded-full text-primary font-semibold text-xs sm:text-sm mb-3 sm:mb-4">
-                        {item.period}
-                      </div>
-
-                      {/* Description */}
-                      <p className="text-gray-300 text-sm sm:text-base mb-3 sm:mb-4">{item.description}</p>
-
-                      {/* Achievements */}
-                      <ul className="space-y-1.5 sm:space-y-2">
-                        {item.achievements.map((achievement, i) => (
-                          <motion.li
-                            key={i}
-                            className="text-gray-400 text-xs sm:text-sm flex items-start"
-                            initial={{ opacity: 0, x: -20 }}
-                            animate={inView ? { opacity: 1, x: 0 } : {}}
-                            transition={{ duration: 0.3, delay: 0.5 + i * 0.1 }}
+                      {/* Gradient Background Overlay */}
+                      <div className={`absolute inset-0 bg-gradient-to-br ${item.gradient} opacity-0 group-hover:opacity-10 transition-opacity duration-500 rounded-3xl`} />
+                      
+                      <div className="relative z-10">
+                        {/* Header with Icon */}
+                        <div className="flex items-start gap-4 mb-5">
+                          <motion.div
+                            className={`text-3xl sm:text-4xl bg-gradient-to-r ${item.gradient} bg-clip-text text-transparent`}
+                            animate={{
+                              rotate: [0, 10, -10, 0],
+                              scale: [1, 1.1, 1],
+                            }}
+                            transition={{
+                              duration: 4,
+                              repeat: Infinity,
+                              ease: 'easeInOut',
+                            }}
+                            whileHover={{ scale: 1.3, rotate: 360 }}
                           >
-                            <span className="text-primary mr-2">▸</span>
-                            {achievement}
-                          </motion.li>
-                        ))}
-                      </ul>
+                            {item.icon}
+                          </motion.div>
+                          
+                          <div className="flex-1">
+                            <h3 className={`text-2xl sm:text-3xl font-bold bg-gradient-to-r ${item.gradient} bg-clip-text text-transparent mb-2`}>
+                              {item.title}
+                            </h3>
+                            <p className="text-gray-400 text-base sm:text-lg font-medium">{item.organization}</p>
+                          </div>
+                        </div>
+
+                        {/* Period Badge */}
+                        <div className={`inline-flex items-center gap-2 px-5 py-2.5 glass-card rounded-2xl bg-gradient-to-r ${item.gradient} bg-clip-text text-transparent font-bold text-sm sm:text-base mb-5`}>
+                          <span>📅</span>
+                          {item.period}
+                        </div>
+
+                        {/* Description */}
+                        <p className="text-gray-300 text-base sm:text-lg mb-6 leading-relaxed">
+                          {item.description}
+                        </p>
+
+                        {/* Premium Achievements List */}
+                        <ul className="space-y-3">
+                          {item.achievements.map((achievement, i) => (
+                            <motion.li
+                              key={i}
+                              className="flex items-start gap-3 group/item"
+                              initial={{ opacity: 0, x: -20 }}
+                              animate={inView ? { opacity: 1, x: 0 } : { opacity: 0, x: -20 }}
+                              transition={{ duration: 0.4, delay: 0.5 + index * 0.1 + i * 0.1 }}
+                              whileHover={{ x: 5 }}
+                            >
+                              <span className={`text-xl mt-0.5 bg-gradient-to-r ${item.gradient} bg-clip-text text-transparent group-hover/item:scale-125 transition-transform`}>
+                                ▸
+                              </span>
+                              <span className="text-gray-400 text-sm sm:text-base group-hover/item:text-gray-300 transition-colors flex-1">
+                                {achievement}
+                              </span>
+                            </motion.li>
+                          ))}
+                        </ul>
+                      </div>
+                      
+                      {/* Shimmer Effect */}
+                      <div className="absolute inset-0 shimmer opacity-0 group-hover:opacity-100 pointer-events-none rounded-3xl" />
                     </motion.div>
                   </div>
 
-                  {/* Center Circle */}
-                  <div className="hidden md:block relative flex-shrink-0">
+                  {/* Premium Center Circle with enhanced effects */}
+                  <div className="hidden md:block relative flex-shrink-0 z-20">
                     <motion.div
-                      className={`w-12 h-12 md:w-16 md:h-16 rounded-full bg-gradient-to-r ${item.gradient} flex items-center justify-center text-xl md:text-2xl text-white shadow-lg`}
-                      whileHover={{ scale: 1.2, rotate: 360 }}
-                      transition={{ duration: 0.5 }}
+                      className={`relative w-20 h-20 rounded-full bg-gradient-to-br ${item.gradient} flex items-center justify-center text-3xl text-white shadow-premium-lg`}
+                      initial={{ scale: 0, rotate: -180 }}
+                      animate={inView ? { scale: 1, rotate: 0 } : { scale: 0, rotate: -180 }}
+                      transition={{ duration: 0.6, delay: index * 0.2, type: 'spring', stiffness: 200 }}
+                      whileHover={{ scale: 1.3, rotate: 360 }}
                     >
-                      {item.icon}
+                      <span className="relative z-10">{item.icon}</span>
+                      
+                      {/* Rotating border */}
+                      <motion.div
+                        className={`absolute inset-[-4px] rounded-full bg-gradient-to-r ${item.gradient} opacity-50 blur-md`}
+                        animate={{ rotate: 360 }}
+                        transition={{ duration: 10, repeat: Infinity, ease: 'linear' }}
+                      />
                     </motion.div>
+                    
+                    {/* Pulsing Glow */}
                     <motion.div
-                      className={`absolute inset-0 rounded-full bg-gradient-to-r ${item.gradient} blur-xl opacity-50`}
+                      className={`absolute inset-[-10px] rounded-full bg-gradient-to-r ${item.gradient} blur-2xl opacity-0 group-hover:opacity-60`}
                       animate={{
-                        scale: [1, 1.3, 1],
+                        scale: [1, 1.4, 1],
+                        opacity: [0.3, 0.6, 0.3],
                       }}
                       transition={{
                         duration: 2,
@@ -216,21 +277,6 @@ const Experience = () => {
               ))}
             </div>
           </div>
-
-          {/* Call to Action */}
-          <motion.div variants={itemVariants} className="text-center mt-12 md:mt-16">
-            <p className="text-base sm:text-lg md:text-xl text-gray-400 mb-4 sm:mb-6 px-4">
-              Interested in my detailed work history?
-            </p>
-            <motion.a
-              href="mailto:hayattarique3@gmail.com"
-              className="inline-flex items-center gap-2 px-6 py-3 md:px-8 md:py-4 bg-gradient-to-r from-primary to-secondary rounded-full font-semibold text-sm sm:text-base hover:shadow-2xl hover:shadow-primary/50 transition-all duration-300"
-              whileHover={{ scale: 1.05, y: -2 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              Request Full Resume
-            </motion.a>
-          </motion.div>
         </motion.div>
       </div>
     </section>

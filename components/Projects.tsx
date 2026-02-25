@@ -129,129 +129,183 @@ const Projects = () => {
   }
 
   return (
-    <section id="projects" className="py-16 md:py-20 relative">
-      <div className="container mx-auto px-4 sm:px-6">
+    <section id="projects" className="py-24 md:py-32 relative overflow-hidden">
+      {/* Premium Background */}
+      <div className="absolute inset-0 holographic opacity-10" />
+      <div className="absolute inset-0">
+        <div className="absolute top-1/3 left-0 w-96 h-96 bg-secondary/5 rounded-full blur-3xl" />
+        <div className="absolute bottom-1/3 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
+      </div>
+      
+      <div className="container mx-auto px-4 sm:px-6 relative z-10">
         <motion.div
           ref={ref}
           variants={containerVariants}
           initial="hidden"
           animate={inView ? 'visible' : 'hidden'}
         >
-          {/* Section Title */}
-          <motion.div variants={itemVariants} className="text-center mb-12 md:mb-16">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
-              Featured <span className="gradient-text">Projects</span>
+          {/* Premium Section Header */}
+          <motion.div variants={itemVariants} className="section-header">
+            <motion.div
+              initial={{ scale: 0, rotate: -180 }}
+              animate={inView ? { scale: 1, rotate: 0 } : { scale: 0, rotate: -180 }}
+              transition={{ duration: 0.7, type: 'spring', stiffness: 200 }}
+              className="inline-block mb-6"
+            >
+              <div className="text-6xl sm:text-7xl animate-float">🚀</div>
+            </motion.div>
+            
+            <h2 className="text-5xl sm:text-6xl md:text-7xl font-bold mb-6">
+              Featured <span className="gradient-text-premium neon-glow">Projects</span>
             </h2>
-            <div className="w-20 h-1 bg-gradient-to-r from-primary to-secondary mx-auto rounded-full mb-4" />
-            <p className="text-base sm:text-lg md:text-xl text-gray-400 max-w-2xl mx-auto px-4">
+            
+            <motion.div
+              className="accent-line"
+              initial={{ width: 0 }}
+              animate={inView ? { width: 120 } : { width: 0 }}
+              transition={{ duration: 1, delay: 0.5 }}
+            />
+            
+            <p className="subtitle mt-6">
               Real-world enterprise applications showcasing my expertise
             </p>
           </motion.div>
 
-          {/* Projects Grid */}
+          {/* Premium Projects Grid */}
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
             {projects.map((project, index) => (
               <motion.div
                 key={project.title}
                 variants={itemVariants}
-                className="glass p-5 sm:p-6 rounded-2xl hover:glow transition-all duration-300 group"
-                whileHover={{ y: -10 }}
+                className="glass-ultra p-6 sm:p-7 rounded-3xl hover:glow transition-all duration-500 group relative overflow-hidden border border-white/10 card-3d-premium"
+                whileHover={{ y: -12, scale: 1.02 }}
               >
-                {/* Project Icons */}
-                <div className="flex gap-2 sm:gap-3 mb-3 sm:mb-4">
-                  {project.icons.map((icon, i) => (
-                    <motion.div
-                      key={i}
-                      className={`text-2xl sm:text-3xl bg-gradient-to-r ${project.gradient} bg-clip-text text-transparent`}
-                      animate={{
-                        rotate: [0, 10, -10, 0],
-                      }}
-                      transition={{
-                        duration: 2,
-                        repeat: Infinity,
-                        ease: 'easeInOut',
-                        delay: i * 0.2,
-                      }}
+                {/* Gradient Background Overlay */}
+                <div className={`absolute inset-0 bg-gradient-to-br ${project.gradient} opacity-0 group-hover:opacity-5 transition-opacity duration-500`} />
+                
+                <div className="relative z-10">
+                  {/* Project Icons with Animation */}
+                  <div className="flex gap-3 mb-5">
+                    {project.icons.map((icon, i) => (
+                      <motion.div
+                        key={i}
+                        className="relative"
+                        animate={{
+                          rotate: [0, 10, -10, 0],
+                        }}
+                        transition={{
+                          duration: 3,
+                          repeat: Infinity,
+                          ease: 'easeInOut',
+                          delay: i * 0.3,
+                        }}
+                        whileHover={{ scale: 1.3, rotate: 360 }}
+                      >
+                        <div className={`text-3xl sm:text-4xl bg-gradient-to-r ${project.gradient} bg-clip-text text-transparent`}>
+                          {icon}
+                        </div>
+                      </motion.div>
+                    ))}
+                  </div>
+
+                  {/* Project Title */}
+                  <h3 className={`text-xl sm:text-2xl font-bold mb-3 bg-gradient-to-r ${project.gradient} bg-clip-text text-transparent group-hover:scale-105 transition-transform`}>
+                    {project.title}
+                  </h3>
+
+                  {/* Description */}
+                  <p className="text-gray-400 text-sm sm:text-base mb-5 line-clamp-3 leading-relaxed">
+                    {project.description}
+                  </p>
+
+                  {/* Premium Features List */}
+                  <ul className="space-y-2.5 mb-5">
+                    {project.features.slice(0, 3).map((feature, i) => (
+                      <motion.li
+                        key={i}
+                        className="text-xs sm:text-sm text-gray-400 flex items-start group/item"
+                        initial={{ opacity: 0, x: -10 }}
+                        animate={inView ? { opacity: 1, x: 0 } : { opacity: 0, x: -10 }}
+                        transition={{ delay: index * 0.1 + i * 0.05 }}
+                      >
+                        <span className="text-primary mr-2 flex-shrink-0 text-base group-hover/item:scale-125 transition-transform">✓</span>
+                        <span className="line-clamp-2 group-hover/item:text-gray-300 transition-colors">{feature}</span>
+                      </motion.li>
+                    ))}
+                  </ul>
+
+                  {/* Premium Technology Badges */}
+                  <div className="flex flex-wrap gap-2 mb-5">
+                    {project.technologies.slice(0, 4).map((tech, i) => (
+                      <motion.span
+                        key={tech}
+                        className="badge badge-primary text-xs font-semibold"
+                        initial={{ opacity: 0, scale: 0 }}
+                        animate={inView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0 }}
+                        transition={{ delay: index * 0.1 + i * 0.05 }}
+                        whileHover={{ scale: 1.1 }}
+                      >
+                        {tech}
+                      </motion.span>
+                    ))}
+                    {project.technologies.length > 4 && (
+                      <span className="badge badge-secondary text-xs">
+                        +{project.technologies.length - 4}
+                      </span>
+                    )}
+                  </div>
+
+                  {/* Premium Action Links */}
+                  <div className="flex gap-4 pt-5 border-t border-white/10">
+                    <motion.a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-2 text-primary hover:text-white transition-colors font-semibold group/link"
+                      whileHover={{ scale: 1.08, x: 5 }}
+                      whileTap={{ scale: 0.95 }}
                     >
-                      {icon}
-                    </motion.div>
-                  ))}
-                </div>
-
-                {/* Project Title */}
-                <h3 className={`text-xl sm:text-2xl font-bold mb-2 sm:mb-3 bg-gradient-to-r ${project.gradient} bg-clip-text text-transparent`}>
-                  {project.title}
-                </h3>
-
-                {/* Description */}
-                <p className="text-gray-400 text-sm sm:text-base mb-3 sm:mb-4 line-clamp-3">
-                  {project.description}
-                </p>
-
-                {/* Features */}
-                <ul className="space-y-1.5 sm:space-y-2 mb-3 sm:mb-4">
-                  {project.features.slice(0, 3).map((feature, i) => (
-                    <li key={i} className="text-xs sm:text-sm text-gray-400 flex items-start">
-                      <span className="text-primary mr-2 flex-shrink-0">✓</span>
-                      <span className="line-clamp-2">{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                {/* Technologies */}
-                <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-3 sm:mb-4">
-                  {project.technologies.map((tech) => (
-                    <span
-                      key={tech}
-                      className="px-2 sm:px-3 py-1 bg-dark rounded-full text-xs text-gray-300"
+                      <FaGithub className="text-lg group-hover/link:rotate-12 transition-transform" />
+                      <span className="text-sm">Code</span>
+                    </motion.a>
+                    <motion.a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-2 text-secondary hover:text-white transition-colors font-semibold group/link"
+                      whileHover={{ scale: 1.08, x: 5 }}
+                      whileTap={{ scale: 0.95 }}
                     >
-                      {tech}
-                    </span>
-                  ))}
+                      <FaExternalLinkAlt className="text-base group-hover/link:rotate-12 transition-transform" />
+                      <span className="text-sm">Details</span>
+                    </motion.a>
+                  </div>
                 </div>
-
-                {/* Links */}
-                <div className="flex gap-4 pt-4 border-t border-gray-700">
-                  <motion.a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2 text-primary hover:text-secondary transition-colors"
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                  >
-                    <FaGithub />
-                    <span className="text-sm">Code</span>
-                  </motion.a>
-                  <motion.a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2 text-primary hover:text-secondary transition-colors"
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                  >
-                    <FaExternalLinkAlt />
-                    <span className="text-sm">Details</span>
-                  </motion.a>
-                </div>
+                
+                {/* Shimmer Effect */}
+                <div className="absolute inset-0 shimmer opacity-0 group-hover:opacity-100 pointer-events-none" />
               </motion.div>
             ))}
           </div>
 
-          {/* View More */}
-          <motion.div variants={itemVariants} className="text-center mt-10 md:mt-12">
+          {/* Premium View More Section */}
+          <motion.div variants={itemVariants} className="text-center mt-16 md:mt-20">
             <motion.a
               href="https://github.com/hayattarique"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 md:px-8 md:py-4 glass rounded-full font-semibold text-sm sm:text-base hover:glow transition-all duration-300"
-              whileHover={{ scale: 1.05, y: -2 }}
+              className="btn-premium inline-flex items-center gap-3 px-8 py-5 md:px-10 md:py-6 text-base md:text-lg font-bold shadow-premium-lg"
+              whileHover={{ scale: 1.05, y: -3 }}
               whileTap={{ scale: 0.95 }}
             >
-              <FaGithub className="text-lg sm:text-xl" />
-              <span className="hidden sm:inline">View All Projects on GitHub</span>
-              <span className="sm:hidden">View All on GitHub</span>
+              <FaGithub className="text-xl sm:text-2xl" />
+              <span>View All Projects on GitHub</span>
+              <motion.span
+                animate={{ x: [0, 5, 0] }}
+                transition={{ duration: 1.5, repeat: Infinity }}
+              >
+                →
+              </motion.span>
             </motion.a>
           </motion.div>
         </motion.div>

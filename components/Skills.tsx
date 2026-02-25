@@ -87,63 +87,107 @@ const Skills = () => {
   }
 
   return (
-    <section id="skills" className="py-16 md:py-20 relative">
-      <div className="container mx-auto px-4 sm:px-6">
+    <section id="skills" className="py-24 md:py-32 relative overflow-hidden">
+      {/* Premium Background */}
+      <div className="absolute inset-0 particle-bg opacity-30" />
+      <div className="absolute inset-0">
+        <div className="absolute top-1/4 left-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
+        <div className="absolute bottom-1/4 right-0 w-96 h-96 bg-secondary/5 rounded-full blur-3xl" />
+      </div>
+      
+      <div className="container mx-auto px-4 sm:px-6 relative z-10">
         <motion.div
           ref={ref}
           variants={containerVariants}
           initial="hidden"
           animate={inView ? 'visible' : 'hidden'}
         >
-          {/* Section Title */}
-          <motion.div variants={itemVariants} className="text-center mb-12 md:mb-16">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
-              Tech <span className="gradient-text">Arsenal</span>
+          {/* Premium Section Header */}
+          <motion.div variants={itemVariants} className="section-header">
+            <motion.div
+              initial={{ scale: 0, rotate: 180 }}
+              animate={inView ? { scale: 1, rotate: 0 } : { scale: 0, rotate: 180 }}
+              transition={{ duration: 0.7, type: 'spring', stiffness: 200 }}
+              className="inline-block mb-6"
+            >
+              <div className="text-6xl sm:text-7xl animate-float">⚡</div>
+            </motion.div>
+            
+            <h2 className="text-5xl sm:text-6xl md:text-7xl font-bold mb-6">
+              Tech <span className="gradient-text-premium neon-glow">Arsenal</span>
             </h2>
-            <div className="w-20 h-1 bg-gradient-to-r from-primary to-secondary mx-auto rounded-full mb-4" />
-            <p className="text-base sm:text-lg md:text-xl text-gray-400 max-w-2xl mx-auto px-4">
+            
+            <motion.div
+              className="accent-line"
+              initial={{ width: 0 }}
+              animate={inView ? { width: 120 } : { width: 0 }}
+              transition={{ duration: 1, delay: 0.5 }}
+            />
+            
+            <p className="subtitle mt-6">
               Comprehensive expertise across the full backend development stack
             </p>
           </motion.div>
 
-          {/* Skills Grid */}
-          <div className="grid md:grid-cols-2 gap-6 md:gap-8">
+          {/* Premium Skills Grid */}
+          <div className="grid md:grid-cols-2 gap-6 md:gap-8 lg:gap-10">
             {skillCategories.map((category, categoryIndex) => (
               <motion.div
                 key={category.title}
                 variants={itemVariants}
-                className="glass p-6 md:p-8 rounded-2xl hover:glow transition-all duration-300"
+                className="feature-card glass-ultra p-8 md:p-10 rounded-3xl hover:glow transition-all duration-500 group border border-white/10"
+                whileHover={{ scale: 1.02, y: -5 }}
               >
-                <h3 className={`text-xl sm:text-2xl font-bold mb-4 sm:mb-6 bg-gradient-to-r ${category.color} bg-clip-text text-transparent`}>
-                  {category.title}
-                </h3>
-                <div className="space-y-4 sm:space-y-6">
+                {/* Category Header */}
+                <div className="flex items-center gap-4 mb-8">
+                  <div className={`w-2 h-16 rounded-full bg-gradient-to-b ${category.color}`} />
+                  <h3 className={`text-2xl sm:text-3xl font-bold bg-gradient-to-r ${category.color} bg-clip-text text-transparent`}>
+                    {category.title}
+                  </h3>
+                </div>
+                
+                {/* Skills List */}
+                <div className="space-y-8">
                   {category.skills.map((skill, skillIndex) => (
-                    <div key={skill.name}>
-                      <div className="flex items-center justify-between mb-2">
-                        <div className="flex items-center gap-2 sm:gap-3">
-                          <span className={`text-xl sm:text-2xl bg-gradient-to-r ${category.color} bg-clip-text text-transparent`}>
+                    <div key={skill.name} className="group/skill">
+                      <div className="flex items-center justify-between mb-3">
+                        <div className="flex items-center gap-4">
+                          <motion.span
+                            className={`text-3xl sm:text-4xl bg-gradient-to-r ${category.color} bg-clip-text text-transparent`}
+                            whileHover={{ scale: 1.2, rotate: 360 }}
+                            transition={{ duration: 0.5 }}
+                          >
                             {skill.icon}
-                          </span>
-                          <span className="text-gray-300 font-semibold text-sm sm:text-base">
+                          </motion.span>
+                          <span className="text-white font-bold text-base sm:text-lg group-hover/skill:text-primary transition-colors">
                             {skill.name}
                           </span>
                         </div>
-                        <span className="text-primary font-bold text-sm sm:text-base">
+                        <motion.span
+                          className={`text-primary font-bold text-lg sm:text-xl bg-gradient-to-r ${category.color} bg-clip-text text-transparent`}
+                          initial={{ scale: 0 }}
+                          animate={inView ? { scale: 1 } : { scale: 0 }}
+                          transition={{ delay: categoryIndex * 0.2 + skillIndex * 0.15, type: 'spring' }}
+                        >
                           {skill.level}%
-                        </span>
+                        </motion.span>
                       </div>
-                      <div className="w-full bg-dark rounded-full h-2 overflow-hidden">
+                      
+                      {/* Premium Progress Bar */}
+                      <div className="relative w-full h-3 bg-dark-800 rounded-full overflow-hidden">
                         <motion.div
-                          className={`h-full bg-gradient-to-r ${category.color} rounded-full`}
+                          className={`skill-bar-fill bg-gradient-to-r ${category.color}`}
                           initial={{ width: 0 }}
                           animate={inView ? { width: `${skill.level}%` } : { width: 0 }}
                           transition={{
-                            duration: 1,
-                            delay: categoryIndex * 0.2 + skillIndex * 0.1,
-                            ease: 'easeOut',
+                            duration: 1.2,
+                            delay: categoryIndex * 0.2 + skillIndex * 0.15,
+                            ease: [0.4, 0, 0.2, 1],
                           }}
-                        />
+                        >
+                          {/* Glow effect on bar */}
+                          <div className={`absolute inset-0 bg-gradient-to-r ${category.color} blur-sm opacity-50`} />
+                        </motion.div>
                       </div>
                     </div>
                   ))}
@@ -152,39 +196,54 @@ const Skills = () => {
             ))}
           </div>
 
-          {/* Additional Skills Tags */}
-          <motion.div variants={itemVariants} className="mt-10 md:mt-12">
-            <h3 className="text-xl sm:text-2xl font-bold text-center mb-4 sm:mb-6 gradient-text">
-              Also Experienced With
-            </h3>
-            <div className="flex flex-wrap justify-center gap-3 md:gap-4 px-4">
-              {[
-                'Hibernate',
-                'JPA',
-                'REST APIs',
-                'GraphQL',
-                'Maven',
-                'Gradle',
-                'JUnit5',
-                'Mockito',
-                'SonarQube',
-                'Swagger',
-                'FreeMarker',
-                'GitHub Actions',
-                'Linux',
-                'Nginx',
-              ].map((tech, index) => (
-                <motion.span
-                  key={tech}
-                  className="px-4 py-2 md:px-5 glass rounded-full text-xs sm:text-sm text-gray-300 hover:text-primary hover:glow transition-all duration-300"
-                  initial={{ opacity: 0, scale: 0 }}
-                  animate={inView ? { opacity: 1, scale: 1 } : {}}
-                  transition={{ duration: 0.3, delay: 0.8 + index * 0.05 }}
-                  whileHover={{ scale: 1.1 }}
-                >
-                  {tech}
-                </motion.span>
-              ))}
+          {/* Premium Additional Skills Tags */}
+          <motion.div variants={itemVariants} className="mt-16 md:mt-20">
+            <div className="glass-ultra p-8 md:p-12 rounded-3xl border border-white/10">
+              <motion.h3
+                className="text-2xl sm:text-3xl font-bold text-center mb-8 gradient-text-premium"
+                initial={{ opacity: 0, y: 20 }}
+                animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+                transition={{ delay: 0.8 }}
+              >
+                Also Experienced With
+              </motion.h3>
+              
+              <div className="flex flex-wrap justify-center gap-4 md:gap-5 px-4">
+                {[
+                  { name: 'Hibernate', icon: '🔗' },
+                  { name: 'JPA', icon: '📊' },
+                  { name: 'REST APIs', icon: '🌐' },
+                  { name: 'GraphQL', icon: '📈' },
+                  { name: 'Maven', icon: '📦' },
+                  { name: 'Gradle', icon: '🔧' },
+                  { name: 'JUnit5', icon: '✅' },
+                  { name: 'Mockito', icon: '🧪' },
+                  { name: 'SonarQube', icon: '🔍' },
+                  { name: 'Swagger', icon: '📝' },
+                  { name: 'FreeMarker', icon: '📄' },
+                  { name: 'GitHub Actions', icon: '⚙️' },
+                  { name: 'Linux', icon: '🐧' },
+                  { name: 'Nginx', icon: '🚀' },
+                ].map((tech, index) => (
+                  <motion.div
+                    key={tech.name}
+                    className="badge badge-primary glass-card px-5 py-3 md:px-6 md:py-3.5 text-sm sm:text-base font-semibold hover:scale-110 hover:glow transition-all duration-300 cursor-pointer"
+                    initial={{ opacity: 0, scale: 0, rotate: -180 }}
+                    animate={inView ? { opacity: 1, scale: 1, rotate: 0 } : { opacity: 0, scale: 0, rotate: -180 }}
+                    transition={{ 
+                      duration: 0.5, 
+                      delay: 0.9 + index * 0.05,
+                      type: 'spring',
+                      stiffness: 200
+                    }}
+                    whileHover={{ scale: 1.15, y: -5 }}
+                    whileTap={{ scale: 0.95 }}
+                  >
+                    <span className="mr-2">{tech.icon}</span>
+                    {tech.name}
+                  </motion.div>
+                ))}
+              </div>
             </div>
           </motion.div>
         </motion.div>

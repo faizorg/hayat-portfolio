@@ -10,20 +10,27 @@ import SmoothScroll from '@/components/SmoothScroll'
 // Lazy load below-fold components for better initial load performance
 const About = dynamic(() => import('@/components/About'), {
   loading: () => <div className="min-h-screen" />,
+  ssr: true,
 })
 const Skills = dynamic(() => import('@/components/Skills'), {
   loading: () => <div className="min-h-screen" />,
+  ssr: true,
 })
 const Projects = dynamic(() => import('@/components/Projects'), {
   loading: () => <div className="min-h-screen" />,
+  ssr: true,
 })
 const Experience = dynamic(() => import('@/components/Experience'), {
   loading: () => <div className="min-h-screen" />,
+  ssr: true,
 })
 const Contact = dynamic(() => import('@/components/Contact'), {
   loading: () => <div className="min-h-screen" />,
+  ssr: true,
 })
-const Footer = dynamic(() => import('@/components/Footer'))
+const Footer = dynamic(() => import('@/components/Footer'), {
+  ssr: true,
+})
 
 export default function Home() {
   return (

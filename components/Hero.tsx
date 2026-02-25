@@ -2,7 +2,7 @@
 
 import { motion, useReducedMotion } from 'framer-motion'
 import { TypeAnimation } from 'react-type-animation'
-import { FaGithub, FaLinkedin, FaEnvelope, FaDownload } from 'react-icons/fa'
+import { FaGithub, FaLinkedin, FaEnvelope } from 'react-icons/fa'
 import Image from 'next/image'
 import { useState, useEffect } from 'react'
 
@@ -44,56 +44,61 @@ const Hero = () => {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden pt-24 sm:pt-28 md:pt-20"
+      className="relative min-h-screen flex items-center justify-center overflow-hidden pt-24 sm:pt-28 md:pt-20 particle-bg"
     >
-      {/* Animated Background Elements */}
-      {!prefersReducedMotion && (
+      {/* Premium Grid Background */}
+      <div className="absolute inset-0 grid-bg opacity-30" />
+      
+      {/* Radial Gradient Overlays */}
+      <div className="absolute inset-0 bg-gradient-radial from-primary/5 via-transparent to-transparent" />
+      <div className="absolute inset-0 bg-gradient-radial from-secondary/5 via-transparent to-transparent" style={{ backgroundPosition: '100% 100%' }} />
+
+      {/* Animated Background Elements - Desktop only for performance */}
+      {!prefersReducedMotion && !isMobile && (
         <div className="absolute inset-0 overflow-hidden">
           <motion.div
-            className="absolute top-20 left-5 md:left-10 w-48 h-48 md:w-72 md:h-72 bg-primary rounded-full mix-blend-multiply filter blur-xl opacity-20"
-            style={{ willChange: 'transform' }}
-            animate={!isMobile ? {
+            className="absolute top-20 left-10 w-96 h-96 bg-primary rounded-full mix-blend-multiply filter blur-3xl opacity-20"
+            style={{ willChange: 'opacity' }}
+            animate={{
               scale: [1, 1.2, 1],
+              opacity: [0.15, 0.3, 0.15],
               x: [0, 50, 0],
               y: [0, 30, 0],
-            } : {
-              opacity: [0.15, 0.25, 0.15],
             }}
             transition={{
-              duration: isMobile ? 6 : 8,
+              duration: 10,
               repeat: Infinity,
               ease: 'easeInOut',
             }}
           />
           <motion.div
-            className="absolute top-40 right-5 md:right-10 w-48 h-48 md:w-72 md:h-72 bg-secondary rounded-full mix-blend-multiply filter blur-xl opacity-20"
-            style={{ willChange: 'transform' }}
-            animate={!isMobile ? {
+            className="absolute top-40 right-10 w-96 h-96 bg-secondary rounded-full mix-blend-multiply filter blur-3xl opacity-20"
+            style={{ willChange: 'opacity' }}
+            animate={{
               scale: [1, 1.3, 1],
+              opacity: [0.15, 0.3, 0.15],
               x: [0, -50, 0],
-              y: [0, 50, 0],
-            } : {
-              opacity: [0.15, 0.25, 0.15],
+              y: [0, -30, 0],
             }}
             transition={{
-              duration: isMobile ? 7 : 10,
+              duration: 12,
               repeat: Infinity,
               ease: 'easeInOut',
             }}
           />
           <motion.div
-            className="absolute -bottom-20 left-1/2 w-48 h-48 md:w-72 md:h-72 bg-primary rounded-full mix-blend-multiply filter blur-xl opacity-20"
-            style={{ willChange: 'transform' }}
-            animate={!isMobile ? {
+            className="absolute bottom-20 left-1/2 w-96 h-96 bg-accent-pink rounded-full mix-blend-multiply filter blur-3xl opacity-15"
+            style={{ willChange: 'opacity' }}
+            animate={{
               scale: [1, 1.4, 1],
-              rotate: [0, 180, 360],
-            } : {
-              opacity: [0.15, 0.25, 0.15],
+              opacity: [0.1, 0.25, 0.1],
+              x: [0, -30, 0],
+              y: [0, 40, 0],
             }}
             transition={{
-              duration: isMobile ? 8 : 12,
+              duration: 14,
               repeat: Infinity,
-              ease: isMobile ? 'easeInOut' : 'linear',
+              ease: 'easeInOut',
             }}
           />
         </div>
@@ -105,154 +110,162 @@ const Hero = () => {
           variants={containerVariants}
           initial="hidden"
           animate="visible"
-          className="max-w-5xl mx-auto text-center"
+          className="max-w-6xl mx-auto text-center"
         >
-          {/* Profile Image */}
+          {/* Profile Image with Premium Effects */}
           <motion.div
             variants={itemVariants}
-            className="mb-6 sm:mb-8 md:mb-12 flex justify-center"
+            className="mb-8 sm:mb-10 md:mb-14 flex justify-center"
           >
-            <motion.div
-              className="relative w-40 h-40 sm:w-48 sm:h-48 md:w-64 md:h-64 rounded-full group"
-              whileHover={!isMobile && !prefersReducedMotion ? { scale: 1.05 } : {}}
-              whileTap={isMobile ? { scale: 0.98 } : {}}
-              transition={{ type: 'spring', stiffness: 300 }}
-            >
-              {/* Static Gradient Border */}
-              <div className="absolute inset-0 rounded-full bg-gradient-to-r from-primary via-secondary to-primary p-1">
-                <div className="w-full h-full rounded-full bg-dark overflow-hidden relative">
-                  {!imageError ? (
-                    <>
-                      <Image
-                        src="/images/profile.jpeg"
-                        alt="Tarique Hayat"
-                        fill
-                        className="object-cover"
-                        priority
-                        sizes="(max-width: 640px) 160px, (max-width: 768px) 192px, 256px"
-                        onError={() => setImageError(true)}
-                      />
-                      {/* Overlay on hover */}
-                      <motion.div
-                        className="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-center pb-6"
-                      >
-                        <p className="text-white font-bold text-xl">Tarique Hayat</p>
-                      </motion.div>
-                    </>
-                  ) : (
-                    <div className="w-full h-full flex items-center justify-center text-7xl font-bold gradient-text">
-                      TH
-                    </div>
-                  )}
+            <div className="relative w-44 h-44 sm:w-52 sm:h-52 md:w-72 md:h-72">
+              {/* Animated Glow Border */}
+              <div className="absolute inset-0 rounded-full">
+                <div className="absolute inset-0 rounded-full" style={{
+                  background: 'linear-gradient(45deg, #0ea5e9, #8b5cf6, #ec4899, #8b5cf6, #0ea5e9)',
+                  backgroundSize: '400% 400%',
+                  animation: 'gradient-xy 8s ease infinite',
+                  padding: '3px'
+                }}>
+                  <div className="absolute inset-[3px] rounded-full bg-dark-900" />
                 </div>
               </div>
+              
+              {/* Profile Image Container */}
+              <div className="relative w-full h-full rounded-full overflow-hidden z-10">
+                {!imageError ? (
+                  <>
+                    <Image
+                      src="/images/profile.jpeg"
+                      alt="Tarique Hayat"
+                      fill
+                      className="object-cover"
+                      priority
+                      sizes="(max-width: 640px) 176px, (max-width: 768px) 208px, 288px"
+                      onError={() => setImageError(true)}
+                      quality={90}
+                    />
+                  </>
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center text-7xl md:text-8xl font-bold gradient-text-premium bg-gradient-to-br from-dark-800 to-darker">
+                    TH
+                  </div>
+                )}
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Premium Name Display */}
+          <motion.div variants={itemVariants} className="mb-8">
+            <motion.h1
+              className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold mb-3"
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.5 }}
+            >
+              <span className="text-white">Tarique </span>
+              <span className="gradient-text-premium neon-glow">Hayat</span>
+            </motion.h1>
+            
+            <motion.div
+              className="flex items-center justify-center gap-3 mt-4"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.8 }}
+            >
+              <div className="h-px w-12 md:w-20 bg-gradient-to-r from-transparent via-primary to-primary"></div>
+              <span className="badge badge-primary text-xs md:text-sm">Backend Specialist</span>
+              <div className="h-px w-12 md:w-20 bg-gradient-to-l from-transparent via-secondary to-secondary"></div>
             </motion.div>
           </motion.div>
 
-          {/* Name */}
-          <motion.h1
-            variants={itemVariants}
-            className="text-4xl sm:text-5xl md:text-7xl font-bold mb-4"
-          >
-            Tarique <span className="gradient-text neon-glow">Hayat</span>
-          </motion.h1>
-
-          {/* Animated Role */}
+          {/* Animated Role with Premium Typography */}
           <motion.div
             variants={itemVariants}
-            className="text-xl sm:text-2xl md:text-4xl text-gray-300 mb-6 md:mb-8 min-h-[4rem] md:min-h-[5rem] flex items-center justify-center"
+            className="mb-8 md:mb-10"
           >
-            <TypeAnimation
-              sequence={[
-                'Backend Developer',
-                2000,
-                'Microservices Architect',
-                2000,
-                'Cloud Engineer',
-                2000,
-                'DevOps Enthusiast',
-                2000,
-                'Problem Solver',
-                2000,
-                'Tech Innovator',
-                2000,
-              ]}
-              wrapper="span"
-              speed={50}
-              repeat={Infinity}
-              className="gradient-text font-semibold"
-            />
+            <div className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-gray-300 min-h-[3rem] md:min-h-[4rem] flex items-center justify-center font-display">
+              <TypeAnimation
+                sequence={[
+                  'Backend Developer',
+                  2000,
+                  'Cloud Architect',
+                  2000,
+                  'Microservices Expert',
+                  2000,
+                  'DevOps Enthusiast',
+                  2000,
+                ]}
+                wrapper="span"
+                speed={50}
+                repeat={Infinity}
+                className="gradient-text-premium font-bold"
+              />
+            </div>
           </motion.div>
 
-          {/* Description */}
-          <motion.p
-            variants={itemVariants}
-            className="text-base sm:text-lg md:text-xl text-gray-400 mb-8 md:mb-12 max-w-3xl mx-auto leading-relaxed px-4"
-          >
-            Crafting scalable enterprise applications with{' '}
-            <span className="text-primary font-semibold">3+ years</span> of
-            experience in Java, Spring Boot, Microservices, AWS, Docker, and
-            Kubernetes. Passionate about building robust backend systems that
-            drive business growth.
-          </motion.p>
-
-          {/* CTA Buttons */}
+          {/* Premium CTA Buttons */}
           <motion.div
             variants={itemVariants}
-            className="flex flex-wrap items-center justify-center gap-4 md:gap-6 mb-12 md:mb-16 px-4"
+            className="flex flex-wrap items-center justify-center gap-5 md:gap-7 mb-14 md:mb-20 px-4"
           >
             <motion.a
               href="#contact"
-              className="group relative px-8 py-4 md:px-10 md:py-5 bg-gradient-to-r from-primary to-secondary rounded-full font-semibold text-base md:text-lg overflow-hidden premium-button min-h-[48px] flex items-center justify-center"
-              whileHover={{ scale: 1.05, boxShadow: '0 20px 50px rgba(14, 165, 233, 0.4)' }}
+              className="btn-premium group relative px-10 py-5 md:px-12 md:py-6 text-base md:text-lg font-bold text-white rounded-2xl overflow-hidden min-h-[56px] flex items-center justify-center gap-3 shadow-premium-lg hover:shadow-premium-xl"
+              whileHover={!isMobile ? { scale: 1.05, y: -2 } : undefined}
               whileTap={{ scale: 0.95 }}
             >
               <span className="relative z-10">Get In Touch</span>
-            </motion.a>
-
-            <motion.a
-              href="/resume/Tarique_Hayat_Java_Engineer_Resume.pdf"
-              download="Tarique_Hayat_Resume.pdf"
-              className="group px-8 py-4 md:px-10 md:py-5 glass rounded-full font-semibold text-base md:text-lg flex items-center gap-2 md:gap-3 hover:glow min-h-[48px]"
-              whileHover={{ scale: 1.05, y: -2 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              <FaDownload className="group-hover:animate-bounce text-sm md:text-base" />
-              <span>Request Resume</span>
+              <motion.span
+                className="relative z-10"
+                animate={{ x: [0, 5, 0] }}
+                transition={{ duration: 1.5, repeat: Infinity }}
+              >
+                →
+              </motion.span>
             </motion.a>
           </motion.div>
 
-          {/* Social Links */}
+          {/* Premium Social Links */}
           <motion.div
             variants={itemVariants}
-            className="flex items-center justify-center gap-4 md:gap-6"
+            className="flex flex-col items-center gap-6"
           >
-            {[
-              { icon: <FaGithub />, href: 'https://github.com/hayattarique', label: 'GitHub' },
-              {
-                icon: <FaLinkedin />,
-                href: 'https://linkedin.com/in/hayattarique',
-                label: 'LinkedIn',
-              },
-              {
-                icon: <FaEnvelope />,
-                href: 'mailto:hayattarique3@gmail.com',
-                label: 'Email',
-              },
-            ].map((social) => (
-              <motion.a
-                key={social.label}
-                href={social.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-12 h-12 md:w-14 md:h-14 glass rounded-full flex items-center justify-center text-xl md:text-2xl hover:text-primary hover:glow transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 focus:ring-offset-dark"
-                whileHover={{ scale: 1.2, rotate: 5 }}
-                whileTap={{ scale: 0.9 }}
-                aria-label={social.label}
-              >
-                {social.icon}
-              </motion.a>
-            ))}
+            <div className="flex items-center gap-2">
+              <div className="h-px w-16 bg-gradient-to-r from-transparent via-gray-600 to-gray-600"></div>
+              <span className="text-sm text-gray-500 font-semibold tracking-wider uppercase">Connect</span>
+              <div className="h-px w-16 bg-gradient-to-l from-transparent via-gray-600 to-gray-600"></div>
+            </div>
+            
+            <div className="flex items-center justify-center gap-5 md:gap-6">
+              {[
+                { icon: <FaGithub />, href: 'https://github.com/hayattarique', label: 'GitHub', color: 'hover:text-white' },
+                {
+                  icon: <FaLinkedin />,
+                  href: 'https://linkedin.com/in/hayattarique',
+                  label: 'LinkedIn',
+                  color: 'hover:text-blue-500'
+                },
+                {
+                  icon: <FaEnvelope />,
+                  href: 'mailto:hayattarique3@gmail.com',
+                  label: 'Email',
+                  color: 'hover:text-primary'
+                },
+              ].map((social) => (
+                <motion.a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`social-link w-14 h-14 md:w-16 md:h-16 text-xl md:text-2xl text-gray-400 ${social.color} focus:outline-none focus:ring-2 focus:ring-primary/50 focus:ring-offset-2 focus:ring-offset-darker`}
+                  whileHover={!isMobile ? { scale: 1.15, rotate: 5 } : undefined}
+                  whileTap={{ scale: 0.9 }}
+                  aria-label={social.label}
+                >
+                  {social.icon}
+                </motion.a>
+              ))}
+            </div>
           </motion.div>
         </motion.div>
       </div>
